@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.langgraph_api/
+.ml_github_token
+.ml_github_state.json
+*.db-journal
+outputs/
+*.db
