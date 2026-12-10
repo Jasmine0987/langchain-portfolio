@@ -3,6 +3,8 @@
 __pycache__/
 .ipynb_checkpoints/
 .langgraph_api/
+.ml_github_token
+.ml_github_state.json
+*.db-journal
 outputs/
-.m1_github_token
-.m1_github_state.json
+*.db
