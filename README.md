@@ -25,33 +25,33 @@
 flowchart TD
     subgraph M1[Module 1: Foundations]
         direction TB
-        FM[1.1 Foundational Models<br/>init_chat_model + streaming]
-        PR[1.1 Prompting<br/>Few-shot, Structured, Pydantic]
-        TL[1.2 Tools<br/>@tool + create_agent]
-        WS[1.2 Web Search<br/>TavilyClient]
-        MM[1.3 Memory<br/>InMemorySaver]
-        ML[1.4 Multimodal<br/>Image URL, base64, audio]
-        PC[1.5 Personal Chef<br/>Persona + search + memory]
+        FM[1.1 Foundational Models\ninit_chat_model + streaming]
+        PR[1.1 Prompting\nFew-shot, Structured, Pydantic]
+        TL[1.2 Tools\n@tool + create_agent]
+        WS[1.2 Web Search\nTavilyClient]
+        MM[1.3 Memory\nInMemorySaver]
+        ML[1.4 Multimodal\nImage URL, base64, audio]
+        PC[1.5 Personal Chef\nPersona + search + memory]
     end
 
     subgraph M2[Module 2: Agents & State]
         direction TB
-        MCP[2.1 MCP<br/>stdio + streamable_http]
-        RC[2.2 Runtime Context<br/>ToolRuntime[Context]]
-        ST[2.2 State<br/>AgentState + Command]
-        MA[2.3 Multi-Agent<br/>Subagent tool wrapping]
-        WP[2.4 Wedding Planner<br/>4-agent coordinator]
+        MCP[2.1 MCP\nstdio + streamable_http]
+        RC[2.2 Runtime Context\nToolRuntime Context]
+        ST[2.2 State\nAgentState + Command]
+        MA[2.3 Multi-Agent\nSubagent tool wrapping]
+        WP[2.4 Wedding Planner\n4-agent coordinator]
         BR[Bonus: RAG + SQL]
     end
 
     subgraph M3[Module 3: Advanced Patterns]
         direction TB
-        MG[3.2 Messages<br/>SummarizationMiddleware<br/>Trim/Delete]
-        HITL[3.3 HITL<br/>HumanInTheLoopMiddleware<br/>Approve/Reject/Edit]
-        DM[3.4 Dynamic Models<br/>wrap_model_call]
-        DP[3.4 Dynamic Prompts<br/>dynamic_prompt]
-        DT[3.4 Dynamic Tools<br/>State-gated access]
-        EA[3.5 Email Agent<br/>Auth + HITL + Dynamic]
+        MG[3.2 Messages\nSummarizationMiddleware\nTrim/Delete]
+        HITL[3.3 HITL\nHumanInTheLoopMiddleware\nApprove/Reject/Edit]
+        DM[3.4 Dynamic Models\nwrap_model_call]
+        DP[3.4 Dynamic Prompts\ndynamic_prompt]
+        DT[3.4 Dynamic Tools\nState-gated access]
+        EA[3.5 Email Agent\nAuth + HITL + Dynamic]
     end
 
     FM --> PR --> TL --> WS --> MM --> ML --> PC
@@ -77,20 +77,20 @@ flowchart LR
 
     subgraph Local[Local stdio Server]
         direction TB
-        MCP_SERVER[FastMCP Server<br/>2.1_mcp_server.py]
-        TOOLS_L[get_weather<br/>get_time<br/>search_docs]
-        RESOURCES_L[resource://config<br/>resource://schema]
-        PROMPTS_L[prompt://weather<br/>prompt://greeting]
+        MCP_SERVER[FastMCP Server\n2.1_mcp_server.py]
+        TOOLS_L[get_weather\nget_time\nsearch_docs]
+        RESOURCES_L[resource://config\nresource://schema]
+        PROMPTS_L[prompt://weather\nprompt://greeting]
     end
 
     subgraph Remote[Remote streamable_http]
         direction TB
-        KIWI[Kiwi.com MCP<br/>https://mcp.kiwi.com]
-        FLIGHTS[search_flights<br/>get_airports<br/>get_airlines]
+        KIWI[Kiwi.com MCP\nhttps://mcp.kiwi.com]
+        FLIGHTS[search_flights\nget_airports\nget_airlines]
     end
 
-    CLIENT -.->|stdio<br/>subprocess| MCP_SERVER
-    CLIENT -.->|HTTPS<br/>streamable_http| KIWI
+    CLIENT -.->|stdio subprocess| MCP_SERVER
+    CLIENT -.->|HTTPS streamable_http| KIWI
     MCP_SERVER --> TOOLS_L
     MCP_SERVER --> RESOURCES_L
     MCP_SERVER --> PROMPTS_L
@@ -108,29 +108,26 @@ flowchart LR
 sequenceDiagram
     participant User
     participant Coordinator
-    participant State[WeddingState]
-    participant Travel[travel_agent<br/>Kiwi.com MCP]
-    participant Venue[venue_agent<br/>Tavily Search]
-    participant Playlist[playlist_agent<br/>Chinook.db SQL]
+    participant State as WeddingState
+    participant Travel as Travel Agent (Kiwi.com MCP)
+    participant Venue as Venue Agent (Tavily)
+    participant Playlist as Playlist Agent (Chinook DB)
 
-    User->>Coordinator: "London→Paris, 100 guests, jazz"
-    Coordinator->>State: update_state(origin, destination, guest_count, genre)
+    User->>Coordinator: "London to Paris, 100 guests, jazz"
+    Coordinator->>State: update_state(origin, dest, guests, genre)
     State-->>Coordinator: state updated
     
     par Parallel Delegation
         Coordinator->>Travel: search_flights(origin, destination)
-        Travel->>KIWI: MCP search_flights
-        KIWI-->>Travel: flight options
+        Travel->>Travel: MCP search_flights
         Travel-->>Coordinator: best flights
     and
-        Coordinator->>Venue: search_venues(destination, guest_count)
-        Venue->>Tavily: web_search (max 12 calls)
-        Tavily-->>Venue: venue results
+        Coordinator->>Venue: search_venues(destination, guests)
+        Venue->>Venue: web_search (max 12 calls)
         Venue-->>Coordinator: top venues
     and
         Coordinator->>Playlist: suggest_playlist(genre)
-        Playlist->>SQLite: query_playlist_db
-        SQLite-->>Playlist: jazz tracks
+        Playlist->>Playlist: query_playlist_db
         Playlist-->>Coordinator: curated playlist
     end
     
@@ -139,45 +136,45 @@ sequenceDiagram
 
 ---
 
-### HITL: Interrupt → Resume Cycle
+### HITL: Interrupt to Resume Cycle
 
 ```mermaid
 stateDiagram-v2
     [*] --> AgentRunning: agent.invoke()
     AgentRunning --> ToolCall: Model calls send_email
-    ToolCall --> Interrupted: HumanInTheLoopMiddleware<br/>interrupt_on={send_email: true}
-    Interrupted --> HumanReview: __interrupt__ returned<br/>{action_requests: [{name, args}]}
+    ToolCall --> Interrupted: HumanInTheLoopMiddleware\ninterrupt_on send_email=true
+    Interrupted --> HumanReview: __interrupt__ returned\naction_requests: name, args
     
     HumanReview --> Approved: User clicks Approve
     HumanReview --> Rejected: User clicks Reject + reason
     HumanReview --> Edited: User clicks Edit + new args
     
-    Approved --> ToolExec: Tool executes with original args
-    Rejected --> AgentResume: Agent receives rejection message
-    Edited --> ToolExec: Tool executes with edited args
+    Approved --> ToolExec: Tool executes original args
+    Rejected --> AgentResume: Agent receives rejection
+    Edited --> ToolExec: Tool executes edited args
     
     ToolExec --> AgentResume: ToolMessage added to state
-    AgentResume --> AgentRunning: Continue graph execution
+    AgentResume --> AgentRunning: Continue graph
     AgentRunning --> [*]: Final response
 ```
 
 ---
 
-### State Management: Command(update={}) Pattern
+### State Management: Command Pattern
 
 ```mermaid
 flowchart TD
     subgraph Tool[Tool Function]
         direction TB
         INPUT[Tool Args + Runtime]
-        CHECK{Check runtime.state<br/>or runtime.tool_call_id}
-        UPDATE[Command(update={<br/>  "key": value,<br/>  "messages": [ToolMessage(...)]<br/>})]
+        CHECK{Check runtime.state\nor tool_call_id}
+        UPDATE[Command update\nkey=value\nmessages=ToolMessage]
     end
 
     subgraph Graph[LangGraph Engine]
         direction TB
         RECEIVE[Receive Command]
-        MERGE[Merge update into State]
+        MERGE[Merge into State]
         NEXT[Continue to next node]
     end
 
@@ -206,11 +203,11 @@ flowchart LR
 
     subgraph Chain[Middleware Chain]
         direction TB
-        MW1[SummarizationMiddleware<br/>trigger: tokens>100<br/>keep: last 1 msg]
-        MW2[HumanInTheLoopMiddleware<br/>interrupt_on: send_email]
-        MW3[wrap_model_call<br/>state_based_model()]
-        MW4[dynamic_prompt<br/>inject_context()]
-        MW5[dynamic_tools<br/>filter_by_state()]
+        MW1[Summarization\ntokens>100 keep=1]
+        MW2[HITL\ninterrupt send_email]
+        MW3[wrap_model_call\nstate_based_model]
+        MW4[dynamic_prompt\ninject_context]
+        MW5[dynamic_tools\nfilter_by_state]
     end
 
     subgraph Handler[Model Handler]
@@ -233,17 +230,17 @@ flowchart TD
     START([Start]) --> CLONE[git clone repo]
     CLONE --> UV_VENV[uv venv]
     UV_VENV --> UV_SYNC[uv sync / uv pip install]
-    UV_SYNC --> ENV[cp .env.example .env<br/>Edit with API keys]
+    UV_SYNC --> ENV[cp .env.example .env\nEdit with API keys]
     
     ENV --> CHECK{Keys valid?}
     CHECK -->|No| FIX[Fix keys in .env]
     FIX --> CHECK
     CHECK -->|Yes| JUPYTER[uv run jupyter lab]
     
-    JUPYTER --> RUN[Kernel → Restart & Run All]
-    RUN --> SAVE[Save notebook with outputs]
-    SAVE --> COPY[Copy to portfolio/]
-    COPY --> GIT[git add . && git commit && git push]
+    JUPYTER --> RUN[Kernel Restart Run All]
+    RUN --> SAVE[Save notebook outputs]
+    SAVE --> COPY[Copy to portfolio]
+    COPY --> GIT[git add commit push]
     GIT --> DONE([Portfolio Updated])
     
     classDef action fill:#e8f5e9,stroke:#2e7d32;
@@ -365,7 +362,7 @@ venue_agent = create_agent(model="...", tools=[web_search])
 async def search_flights(runtime: ToolRuntime) -> str:
     origin = runtime.state["origin"]
     dest = runtime.state["destination"]
-    resp = await travel_agent.ainvoke({"messages": [HumanMessage(content=f"Flights {origin}→{dest}")]})
+    resp = await travel_agent.ainvoke({"messages": [HumanMessage(content=f"Flights {origin} to {dest}")]})
     return resp["messages"][-1].content
 
 coordinator = create_agent(
