@@ -2,7 +2,7 @@
 
 # LangChain Learning Portfolio
 
-**A complete hands-on implementation of LangChain Academy Course A (Introduction to LangChain) and Course B (Deep Agents) — 23 executed notebooks demonstrating production-ready agent patterns, MCP integration, multi-agent orchestration, and human-in-the-loop workflows.**
+**Complete hands-on implementation of LangChain Academy Course A (Introduction to LangChain) and Course B (Deep Agents) — 23 executed notebooks demonstrating production-ready agent patterns, MCP integration, multi-agent orchestration, and human-in-the-loop workflows.**
 
 [![Course A Complete](https://img.shields.io/badge/Course%20A-Complete-brightgreen)]()
 [![Course B In Progress](https://img.shields.io/badge/Course%20B-In%20Progress-yellow)]()
@@ -11,54 +11,47 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![OpenRouter](https://img.shields.io/badge/LLM-OpenRouter%20Free%20Tier-orange)]()
 
-[Demo](#-usage-examples) · [Architecture](#-system-architecture) · [Quickstart](#-quickstart) · [API Reference](#-usage-examples)
-
-![Demo Preview](assets/demo.gif)
+[Architecture](#-system-architecture) · [Quickstart](#-quickstart) · [Usage](#-usage-patterns) · [Certificates](#-certifications)
 
 </div>
 
 ---
 
-## Why This Exists & Key Features
-
-- **Zero-cost LLM execution** — All 23 notebooks run on OpenRouter free-tier models (`meta/muse-ember-1.1:free`) with Tavily web search; no paid API keys required
-- **Production patterns, not tutorials** — Implements real-world architectures: MCP (stdio + streamable_http), custom AgentState with `Command(update={})`, multi-agent delegation via tool wrapping, dynamic model/prompt/tool selection via middleware
-- **Complete capstone projects** — Personal Chef (recipe search + memory), Wedding Planner (4-agent coordinator: flights via Kiwi.com MCP, venues via Tavily, playlists via SQL), Email Agent (HITL approve/reject/edit, auth-gated tools, dynamic prompt/tool injection)
-
----
-
 ## System Architecture
 
-### Course A: Introduction to LangChain (Modules 1–3)
+### Course A: Three Modules — Dependency Flow
 
 ```mermaid
 flowchart TD
     subgraph M1[Module 1: Foundations]
-        FM[1.1 Foundational Models\ninit_chat_model + streaming]
-        PR[1.1 Prompting\nFew-shot, Structured, Pydantic]
-        TL[1.2 Tools\n@tool decorator + create_agent]
-        WS[1.2 Web Search\nTavilyClient integration]
-        MM[1.3 Memory\nInMemorySaver checkpointer]
-        ML[1.4 Multimodal\nImage URL, base64, audio]
-        PC[1.5 Personal Chef Capstone\nPersona + web search + memory]
+        direction TB
+        FM[1.1 Foundational Models<br/>init_chat_model + streaming]
+        PR[1.1 Prompting<br/>Few-shot, Structured, Pydantic]
+        TL[1.2 Tools<br/>@tool + create_agent]
+        WS[1.2 Web Search<br/>TavilyClient]
+        MM[1.3 Memory<br/>InMemorySaver]
+        ML[1.4 Multimodal<br/>Image URL, base64, audio]
+        PC[1.5 Personal Chef<br/>Persona + search + memory]
     end
 
     subgraph M2[Module 2: Agents & State]
-        MCP[2.1 MCP\nstdio + streamable_http\nFastMCP server + Kiwi.com]
-        RC[2.2 Runtime Context\nToolRuntime[Context] pattern]
-        ST[2.2 State\nCustom AgentState + Command]
-        MA[2.3 Multi-Agent\nSubagent tool wrapping]
-        WP[2.4 Wedding Planner Capstone\n4-agent coordinator]
+        direction TB
+        MCP[2.1 MCP<br/>stdio + streamable_http]
+        RC[2.2 Runtime Context<br/>ToolRuntime[Context]]
+        ST[2.2 State<br/>AgentState + Command]
+        MA[2.3 Multi-Agent<br/>Subagent tool wrapping]
+        WP[2.4 Wedding Planner<br/>4-agent coordinator]
         BR[Bonus: RAG + SQL]
     end
 
     subgraph M3[Module 3: Advanced Patterns]
-        MG[3.2 Managing Messages\nSummarizationMiddleware\nTrim/Delete messages]
-        HITL[3.3 Human-in-the-Loop\nHumanInTheLoopMiddleware\nApprove/Reject/Edit]
-        DM[3.4 Dynamic Models\nwrap_model_call middleware]
-        DP[3.4 Dynamic Prompts\ndynamic_prompt middleware]
-        DT[3.4 Dynamic Tools\nTool access control via state]
-        EA[3.5 Email Agent Capstone\nAuth + HITL + Dynamic patterns]
+        direction TB
+        MG[3.2 Messages<br/>SummarizationMiddleware<br/>Trim/Delete]
+        HITL[3.3 HITL<br/>HumanInTheLoopMiddleware<br/>Approve/Reject/Edit]
+        DM[3.4 Dynamic Models<br/>wrap_model_call]
+        DP[3.4 Dynamic Prompts<br/>dynamic_prompt]
+        DT[3.4 Dynamic Tools<br/>State-gated access]
+        EA[3.5 Email Agent<br/>Auth + HITL + Dynamic]
     end
 
     FM --> PR --> TL --> WS --> MM --> ML --> PC
@@ -66,67 +59,216 @@ flowchart TD
     WP --> MG --> HITL --> DM --> DP --> DT --> EA
 
     classDef capstone fill:#fff3e0,stroke:#e65100,stroke-width:2px;
+    classDef core fill:#e8f5e9,stroke:#2e7d32,stroke-width:1px;
     class PC,WP,EA capstone;
+    class FM,PR,TL,WS,MM,ML,MCP,RC,ST,MA,MG,HITL,DM,DP,DT core;
 ```
 
-### Key Architectural Decisions
+---
 
-1. **Middleware over inheritance** — Cross-cutting concerns (summarization, HITL, dynamic model/prompt/tool selection) implemented as composable middleware rather than base classes
-2. **State as source of truth** — Custom `AgentState` with `Command(update={})` enables explicit, auditable state mutations across multi-agent workflows
-3. **MCP transport flexibility** — Same `MultiServerMCPClient` interface works for local stdio servers (FastMCP) and remote streamable_http (Kiwi.com), enabling hybrid tool ecosystems
+### MCP Architecture: Dual Transport
+
+```mermaid
+flowchart LR
+    subgraph Client[MultiServerMCPClient]
+        direction TB
+        CLIENT[Client Code]
+    end
+
+    subgraph Local[Local stdio Server]
+        direction TB
+        MCP_SERVER[FastMCP Server<br/>2.1_mcp_server.py]
+        TOOLS_L[get_weather<br/>get_time<br/>search_docs]
+        RESOURCES_L[resource://config<br/>resource://schema]
+        PROMPTS_L[prompt://weather<br/>prompt://greeting]
+    end
+
+    subgraph Remote[Remote streamable_http]
+        direction TB
+        KIWI[Kiwi.com MCP<br/>https://mcp.kiwi.com]
+        FLIGHTS[search_flights<br/>get_airports<br/>get_airlines]
+    end
+
+    CLIENT -.->|stdio<br/>subprocess| MCP_SERVER
+    CLIENT -.->|HTTPS<br/>streamable_http| KIWI
+    MCP_SERVER --> TOOLS_L
+    MCP_SERVER --> RESOURCES_L
+    MCP_SERVER --> PROMPTS_L
+    KIWI --> FLIGHTS
+
+    classDef transport fill:#e3f2fd,stroke:#1565c0,stroke-width:2px;
+    class MCP_SERVER,KIWI transport;
+```
 
 ---
 
-## Benchmarks / Evaluation
+### Wedding Planner: 4-Agent Coordinator Pattern
 
-| Metric | Course A Target | Actual | Notes |
-|--------|-----------------|--------|-------|
-| Notebooks executed | 23/23 | 23/23 | All modules complete |
-| Free-tier model success rate | 100% | 100% | `meta/muse-ember-1.1:free` |
-| MCP connection reliability | >95% | ~90% | Kiwi.com occasional timeouts |
-| HITL interrupt latency | <2s | ~1.5s | Local InMemorySaver |
-| Multi-agent delegation depth | 3 levels | 3 levels | Coordinator → 3 specialists |
+```mermaid
+sequenceDiagram
+    participant User
+    participant Coordinator
+    participant State[WeddingState]
+    participant Travel[travel_agent<br/>Kiwi.com MCP]
+    participant Venue[venue_agent<br/>Tavily Search]
+    participant Playlist[playlist_agent<br/>Chinook.db SQL]
 
-> **Note:** No formal evaluation scripts included. Add `[PLACEHOLDER]` for latency/token benchmarks if needed.
+    User->>Coordinator: "London→Paris, 100 guests, jazz"
+    Coordinator->>State: update_state(origin, destination, guest_count, genre)
+    State-->>Coordinator: state updated
+    
+    par Parallel Delegation
+        Coordinator->>Travel: search_flights(origin, destination)
+        Travel->>KIWI: MCP search_flights
+        KIWI-->>Travel: flight options
+        Travel-->>Coordinator: best flights
+    and
+        Coordinator->>Venue: search_venues(destination, guest_count)
+        Venue->>Tavily: web_search (max 12 calls)
+        Tavily-->>Venue: venue results
+        Venue-->>Coordinator: top venues
+    and
+        Coordinator->>Playlist: suggest_playlist(genre)
+        Playlist->>SQLite: query_playlist_db
+        SQLite-->>Playlist: jazz tracks
+        Playlist-->>Coordinator: curated playlist
+    end
+    
+    Coordinator->>User: Coordinated wedding plan
+```
 
 ---
 
-## Tech Stack
+### HITL: Interrupt → Resume Cycle
 
-| Category | Technologies |
-|----------|--------------|
-| **Core Frameworks** | Python 3.11+, LangChain 0.3+, LangGraph, uv |
-| **AI/ML/Data** | OpenRouter (free models), Tavily Search, SQLite (Chinook.db), FastMCP |
-| **Infrastructure** | Jupyter Lab, MCP (stdio + streamable_http), InMemorySaver checkpointer |
-| **Testing/Tooling** | ruff, pytest (not configured), python-dotenv |
+```mermaid
+stateDiagram-v2
+    [*] --> AgentRunning: agent.invoke()
+    AgentRunning --> ToolCall: Model calls send_email
+    ToolCall --> Interrupted: HumanInTheLoopMiddleware<br/>interrupt_on={send_email: true}
+    Interrupted --> HumanReview: __interrupt__ returned<br/>{action_requests: [{name, args}]}
+    
+    HumanReview --> Approved: User clicks Approve
+    HumanReview --> Rejected: User clicks Reject + reason
+    HumanReview --> Edited: User clicks Edit + new args
+    
+    Approved --> ToolExec: Tool executes with original args
+    Rejected --> AgentResume: Agent receives rejection message
+    Edited --> ToolExec: Tool executes with edited args
+    
+    ToolExec --> AgentResume: ToolMessage added to state
+    AgentResume --> AgentRunning: Continue graph execution
+    AgentRunning --> [*]: Final response
+```
+
+---
+
+### State Management: Command(update={}) Pattern
+
+```mermaid
+flowchart TD
+    subgraph Tool[Tool Function]
+        direction TB
+        INPUT[Tool Args + Runtime]
+        CHECK{Check runtime.state<br/>or runtime.tool_call_id}
+        UPDATE[Command(update={<br/>  "key": value,<br/>  "messages": [ToolMessage(...)]<br/>})]
+    end
+
+    subgraph Graph[LangGraph Engine]
+        direction TB
+        RECEIVE[Receive Command]
+        MERGE[Merge update into State]
+        NEXT[Continue to next node]
+    end
+
+    INPUT --> CHECK
+    CHECK --> UPDATE
+    UPDATE --> RECEIVE
+    RECEIVE --> MERGE
+    MERGE --> NEXT
+
+    classDef command fill:#fff3e0,stroke:#e65100,stroke-width:2px;
+    class UPDATE command;
+```
+
+---
+
+### Dynamic Middleware Chain
+
+```mermaid
+flowchart LR
+    subgraph Request[ModelRequest]
+        MSG[messages]
+        TOOLS[tools]
+        SYS[system_message]
+        STATE[state]
+    end
+
+    subgraph Chain[Middleware Chain]
+        direction TB
+        MW1[SummarizationMiddleware<br/>trigger: tokens>100<br/>keep: last 1 msg]
+        MW2[HumanInTheLoopMiddleware<br/>interrupt_on: send_email]
+        MW3[wrap_model_call<br/>state_based_model()]
+        MW4[dynamic_prompt<br/>inject_context()]
+        MW5[dynamic_tools<br/>filter_by_state()]
+    end
+
+    subgraph Handler[Model Handler]
+        EXEC[Execute LLM Call]
+    end
+
+    Request --> MW1 --> MW2 --> MW3 --> MW4 --> MW5 --> Handler
+    Handler -->|ModelResponse| Request
+
+    classDef mw fill:#f3e5f5,stroke:#7b1fa2,stroke-width:1px;
+    class MW1,MW2,MW3,MW4,MW5 mw;
+```
+
+---
+
+### Environment & Execution Flow
+
+```mermaid
+flowchart TD
+    START([Start]) --> CLONE[git clone repo]
+    CLONE --> UV_VENV[uv venv]
+    UV_VENV --> UV_SYNC[uv sync / uv pip install]
+    UV_SYNC --> ENV[cp .env.example .env<br/>Edit with API keys]
+    
+    ENV --> CHECK{Keys valid?}
+    CHECK -->|No| FIX[Fix keys in .env]
+    FIX --> CHECK
+    CHECK -->|Yes| JUPYTER[uv run jupyter lab]
+    
+    JUPYTER --> RUN[Kernel → Restart & Run All]
+    RUN --> SAVE[Save notebook with outputs]
+    SAVE --> COPY[Copy to portfolio/]
+    COPY --> GIT[git add . && git commit && git push]
+    GIT --> DONE([Portfolio Updated])
+    
+    classDef action fill:#e8f5e9,stroke:#2e7d32;
+    class CLONE,UV_VENV,UV_SYNC,ENV,JUPYTER,RUN,SAVE,COPY,GIT action;
+    classDef decision fill:#fff3e0,stroke:#e65100;
+    class CHECK decision;
+```
 
 ---
 
 ## Quickstart
 
 ### Prerequisites
-
 - Python **3.11+**
 - **uv** (`pip install uv` or `curl -LsSf https://astral.sh/uv/install.sh | sh`)
 - **Git**
 
-### Installation
+### One-Command Setup
 
 ```bash
-# 1. Clone
 git clone https://github.com/Jasmine0987/langchain-portfolio.git
 cd langchain-portfolio
-
-# 2. Create virtual environment & install deps
-uv venv
-source .venv/bin/activate  # Windows: .venv\Scripts\activate
-uv sync  # or: uv pip install -r requirements.txt
-
-# 3. Configure environment
-cp .env.example .env
-# Edit .env with your keys (see table below)
-
-# 4. Launch Jupyter Lab
+uv venv && source .venv/bin/activate  # Windows: .venv\Scripts\activate
+uv sync
+cp .env.example .env  # Add your keys
 uv run jupyter lab
 ```
 
@@ -134,32 +276,30 @@ uv run jupyter lab
 
 | Variable | Required | Purpose | Source |
 |----------|----------|---------|--------|
-| `OPENROUTER_API_KEY` | ✅ Yes | Free LLM access (all notebooks) | [openrouter.ai](https://openrouter.ai/keys) |
-| `TAVILY_API_KEY` | ✅ Yes | Web search (Tools, Wedding Planner, Email Agent) | [tavily.com](https://tavily.com/) |
-| `LANGSMITH_API_KEY` | Optional | Tracing/debugging (disabled by default) | [smith.langchain.com](https://smith.langchain.com/) |
-| `OPENAI_API_KEY` | Optional | Bonus RAG embeddings only | [platform.openai.com](https://platform.openai.com/) |
-| `ANTHROPIC_API_KEY` | Optional | Not used (placeholder) | — |
+| `OPENROUTER_API_KEY` | ✅ Yes | Free LLM (all notebooks) | [openrouter.ai/keys](https://openrouter.ai/keys) |
+| `TAVILY_API_KEY` | ✅ Yes | Web search | [tavily.com](https://tavily.com/) |
+| `LANGSMITH_API_KEY` | Optional | Tracing (disabled) | [smith.langchain.com](https://smith.langchain.com/) |
+| `OPENAI_API_KEY` | Optional | Bonus RAG only | [platform.openai.com](https://platform.openai.com/) |
 
-> **Important:** Set `LANGSMITH_TRACING=false` in `.env` to disable tracing (avoids 403 errors on free tier).
+> **Critical:** Set `LANGSMITH_TRACING=false` in `.env` to avoid 403 errors.
 
 ---
 
-## Usage Examples
+## Usage Patterns
 
-### Minimal Agent (Module 1.2 pattern)
+### 1. Basic Agent with Memory (Module 1.2–1.3)
 
 ```python
 from dotenv import load_dotenv
 from langchain.agents import create_agent
 from langgraph.checkpoint.memory import InMemorySaver
 from langchain.tools import tool
+from tavily import TavilyClient
 
 load_dotenv()
 
 @tool
 def web_search(query: str) -> dict:
-    """Search the web for information."""
-    from tavily import TavilyClient
     return TavilyClient().search(query)
 
 agent = create_agent(
@@ -170,91 +310,109 @@ agent = create_agent(
 
 config = {"configurable": {"thread_id": "1"}}
 response = agent.invoke(
-    {"messages": [{"role": "user", "content": "What's the weather in Tokyo?"}]},
+    {"messages": [{"role": "user", "content": "Weather in Tokyo?"}]},
     config
 )
 print(response["messages"][-1].content)
 ```
 
-### Multi-Agent Wedding Planner (Module 2.4)
+### 2. MCP Tools (Module 2.1)
 
 ```python
-# Coordinator delegates to 3 specialists via tool-wrapped subagents
-# travel_agent → Kiwi.com MCP (flights)
-# venue_agent → Tavily (venues)
-# playlist_agent → SQLite (Chinook.db music tracks)
+from langchain_mcp_adapters.client import MultiServerMCPClient
 
-response = await coordinator.ainvoke(
-    {"messages": [HumanMessage(content="London → Paris, 100 guests, jazz")]},
-    config={"tags": ["WP"], "recursion_limit": 40}
+# Local stdio server
+client = MultiServerMCPClient({
+    "local": {"transport": "stdio", "command": "python", "args": ["resources/2.1_mcp_server.py"]}
+})
+
+# Remote streamable_http (Kiwi.com)
+client = MultiServerMCPClient({
+    "travel": {"transport": "streamable_http", "url": "https://mcp.kiwi.com"}
+})
+
+tools = await client.get_tools()
+```
+
+### 3. Custom State + Command (Module 2.2)
+
+```python
+from langchain.agents import AgentState
+from langgraph.types import Command
+from langchain.tools import tool, ToolRuntime
+from langchain.messages import ToolMessage
+
+class CustomState(AgentState):
+    favourite_colour: str
+
+@tool
+def update_colour(colour: str, runtime: ToolRuntime) -> Command:
+    return Command(update={
+        "favourite_colour": colour,
+        "messages": [ToolMessage("Saved", tool_call_id=runtime.tool_call_id)]
+    })
+```
+
+### 4. Multi-Agent Delegation (Module 2.3–2.4)
+
+```python
+# Subagents
+travel_agent = create_agent(model="...", tools=flight_tools)
+venue_agent = create_agent(model="...", tools=[web_search])
+
+# Coordinator tools wrap subagents
+@tool
+async def search_flights(runtime: ToolRuntime) -> str:
+    origin = runtime.state["origin"]
+    dest = runtime.state["destination"]
+    resp = await travel_agent.ainvoke({"messages": [HumanMessage(content=f"Flights {origin}→{dest}")]})
+    return resp["messages"][-1].content
+
+coordinator = create_agent(
+    model="...",
+    tools=[search_flights, search_venues, update_state],
+    state_schema=WeddingState
 )
 ```
 
-### Human-in-the-Loop Email Agent (Module 3.5)
+### 5. HITL Approve/Reject/Edit (Module 3.3–3.5)
 
 ```python
-# Interrupts on send_email → approve / reject / edit
-response = agent.invoke(
-    {"messages": [HumanMessage(content="Read email and reply")], "email": "..."},
-    config={"configurable": {"thread_id": "1"}}
+agent = create_agent(
+    model="...",
+    tools=[read_email, send_email],
+    state_schema=EmailState,
+    middleware=[HumanInTheLoopMiddleware(
+        interrupt_on={"send_email": True},
+        description_prefix="Email requires approval"
+    )]
 )
+
+# First invoke — interrupts
+response = agent.invoke({"messages": [...], "email": "..."}, config)
+# response["__interrupt__"] contains action_requests
 
 # Resume with decision
 from langgraph.types import Command
-agent.invoke(Command(resume={"decisions": [{"type": "approve"}]})), config=config)
+agent.invoke(Command(resume={"decisions": [{"type": "approve"}]}), config=config)
+# Or reject: {"type": "reject", "message": "Reason"}
+# Or edit: {"type": "edit", "edited_action": {"name": "send_email", "args": {"body": "New text"}}}
 ```
-
-<details>
-<summary>View API Reference & Advanced Config</summary>
-
-### `create_agent()` Key Parameters
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `model` | `str \| BaseChatModel` | Model identifier (OpenRouter format: `openrouter:model-id`) |
-| `tools` | `list[BaseTool]` | List of `@tool` decorated functions |
-| `system_prompt` | `str` | System message injected at each turn |
-| `checkpointer` | `BaseCheckpointSaver` | Memory backend (InMemorySaver, SqliteSaver) |
-| `state_schema` | `type[AgentState]` | Custom state class for typed state access |
-| `middleware` | `list[Middleware]` | Composable cross-cutting logic |
-
-### Middleware Types
-
-```python
-# Summarization
-SummarizationMiddleware(model="...", trigger=("tokens", 100), keep=("messages", 1))
-
-# Human-in-the-Loop
-HumanInTheLoopMiddleware(interrupt_on={"send_email": True}, description_prefix="...")
-
-# Dynamic model selection
-@wrap_model_call
-def state_based_model(request, handler):
-    if len(request.messages) > 10:
-        request = request.override(model=large_model)
-    return handler(request)
-
-# Dynamic prompt injection
-@dynamic_prompt
-def inject_context(state, prompt):
-    return prompt + f"\nUser prefers: {state.get('preferences', 'unknown')}"
-```
-</details>
 
 ---
 
-## Project Structure & Roadmap
+## Project Structure
 
 ```
 langchain-portfolio/
-├── .env.example           # Environment variable template
+├── .env.example
 ├── .gitignore
-├── README.md              # This file
-├── certificates/          # Course certificates (PDF)
+├── README.md
+├── certificates/
 │   ├── course-a-langchain-essentials.pdf
 │   └── course-b-deep-agents.pdf
-├── intro-to-langchain/    # Course A: 23 executed notebooks
-│   ├── m1/                # Module 1: Foundations (7 notebooks)
+├── intro-to-langchain/          # Course A: 23 notebooks
+│   ├── m1/                      # Module 1: Foundations (7)
 │   │   ├── 1.1_foundational_models.ipynb
 │   │   ├── 1.1_prompting.ipynb
 │   │   ├── 1.2_tools.ipynb
@@ -262,7 +420,7 @@ langchain-portfolio/
 │   │   ├── 1.3_memory.ipynb
 │   │   ├── 1.4_multimodal_messages.ipynb
 │   │   └── 1.5_personal_chef.ipynb
-│   ├── m2/                # Module 2: Agents & State (9 notebooks)
+│   ├── m2/                      # Module 2: Agents & State (9)
 │   │   ├── 2.1_mcp.ipynb
 │   │   ├── 2.1_travel_agent.ipynb
 │   │   ├── 2.2_runtime_context.ipynb
@@ -270,46 +428,31 @@ langchain-portfolio/
 │   │   ├── 2.3_multi_agent.ipynb
 │   │   ├── 2.4_wedding_planners.ipynb
 │   │   ├── bonus_rag.ipynb
-│   │   └── bonus_sql.ipynb
-│   │   └── resources/     # Chinook.db, 2.1_mcp_server.py
-│   └── m3/                # Module 3: Advanced Patterns (7 notebooks)
+│   │   ├── bonus_sql.ipynb
+│   │   └── resources/           # Chinook.db, 2.1_mcp_server.py
+│   └── m3/                      # Module 3: Advanced Patterns (7)
 │       ├── 3.2_managing_messages.ipynb
 │       ├── 3.3_hitl.ipynb
 │       ├── 3.4_dynamic_models.ipynb
 │       ├── 3.4_dynamic_prompts.ipynb
 │       ├── 3.4_dynamic_tools.ipynb
 │       ├── 3.5_email_agent.ipynb
-│       └── resources/     # acmecorp-employee-handbook.pdf
-└── deep-agents/           # Course B (future)
+│       └── resources/           # acmecorp-employee-handbook.pdf
+└── deep-agents/                 # Course B (future)
 ```
-
-### Roadmap
-
-- [x] **Course A: Introduction to LangChain** — All 3 modules, 23 notebooks complete
-- [x] Module 1: Foundational models, prompting, tools, web search, memory, multimodal, Personal Chef capstone
-- [x] Module 2: MCP (stdio + HTTP), runtime context, state management, multi-agent, Wedding Planner capstone
-- [x] Module 3: Message management, HITL, dynamic models/prompts/tools, Email Agent capstone
-- [ ] **Course B: Deep Agents** — Modules 1–6 (planned)
-- [ ] Add CI/CD pipeline (GitHub Actions: lint + notebook execution test)
-- [ ] Add formal evaluation benchmarks (latency, token usage, success rates)
-- [ ] Deploy Email Agent as LangGraph API endpoint
-- [ ] Create interactive dashboard for Wedding Planner results
 
 ---
 
-## Contributing & License
+## Roadmap
 
-### Contributing
-
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/your-feature`
-3. Commit changes: `git commit -m "feat: your feature description"`
-4. Push to branch: `git push origin feature/your-feature`
-5. Open a Pull Request against `main`
-
-### License
-
-MIT License — see [LICENSE](LICENSE) for details.
+- [x] **Course A Complete** — All 3 modules, 23 notebooks executed
+- [x] Module 1: Foundational models, prompting, tools, web search, memory, multimodal, Personal Chef
+- [x] Module 2: MCP (stdio + HTTP), runtime context, state, multi-agent, Wedding Planner
+- [x] Module 3: Message management, HITL, dynamic models/prompts/tools, Email Agent
+- [ ] **Course B: Deep Agents** — Modules 1–6
+- [ ] CI/CD: GitHub Actions (lint + notebook execution test)
+- [ ] Evaluation benchmarks (latency, tokens, success rates)
+- [ ] Deploy Email Agent as LangGraph API endpoint
 
 ---
 
@@ -320,6 +463,10 @@ MIT License — see [LICENSE](LICENSE) for details.
 | **Course A: Introduction to LangChain** | [`certificates/course-a-langchain-essentials.pdf`](certificates/course-a-langchain-essentials.pdf) | [LangChain Academy](https://academy.langchain.com/) |
 | **Course B: Deep Agents** | [`certificates/course-b-deep-agents.pdf`](certificates/course-b-deep-agents.pdf) | [LangChain Academy](https://academy.langchain.com/) |
 
-> **Upload location:** Place PDF certificates in `/certificates/` folder at repository root. The README links above assume:
-> - `certificates/course-a-langchain-essentials.pdf`
-> - `certificates/course-b-deep-agents.pdf`
+> **Upload location:** Place PDFs in `/certificates/` at repo root.
+
+---
+
+## License
+
+MIT — see [LICENSE](LICENSE).
