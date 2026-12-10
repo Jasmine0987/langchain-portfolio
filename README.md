@@ -21,6 +21,9 @@
 
 ### Course A: Three Modules — Dependency Flow
 
+<details open>
+<summary><strong>📊 Course A: Three Modules — Dependency Flow</strong> (click to collapse)</summary>
+
 ```mermaid
 flowchart TD
     subgraph M1[Module 1: Foundations]
@@ -61,9 +64,14 @@ flowchart TD
     class FM,PR,TL,WS,MM,ML,MCP,RC,ST,MA,MG,HITL,DM,DP,DT core;
 ```
 
+</details>
+
 ---
 
 ### MCP Architecture: Dual Transport
+
+<details open>
+<summary><strong>🔌 MCP Architecture: Dual Transport</strong> (click to collapse)</summary>
 
 ```mermaid
 flowchart LR
@@ -94,9 +102,14 @@ flowchart LR
     class MCP_SERVER,KIWI transport;
 ```
 
+</details>
+
 ---
 
 ### Wedding Planner: 4-Agent Coordinator Pattern
+
+<details open>
+<summary><strong>🤵 Wedding Planner: 4-Agent Coordinator Pattern</strong> (click to collapse)</summary>
 
 ```mermaid
 sequenceDiagram
@@ -126,12 +139,17 @@ sequenceDiagram
     Coordinator->>User: Coordinated wedding plan
 ```
 
+</details>
+
 ---
 
 ### HITL: Interrupt to Resume Cycle
 
+<details open>
+<summary><strong>🛑 HITL: Interrupt to Resume Cycle</strong> (click to collapse)</summary>
+
 ```mermaid
-stateDiagram-v2
+stateDiagram
     [*] --> AgentRunning : agent.invoke
     AgentRunning --> ToolCall : Model calls send_email
     ToolCall --> Interrupted : HumanInTheLoopMiddleware interrupt_on send_email
@@ -150,9 +168,14 @@ stateDiagram-v2
     AgentRunning --> [*] : Final response
 ```
 
+</details>
+
 ---
 
 ### State Management: Command Pattern
+
+<details open>
+<summary><strong>💾 State Management: Command Pattern</strong> (click to collapse)</summary>
 
 ```mermaid
 flowchart TD
@@ -178,9 +201,14 @@ flowchart TD
     class UPDATE command;
 ```
 
+</details>
+
 ---
 
 ### Dynamic Middleware Chain
+
+<details open>
+<summary><strong>⚙️ Dynamic Middleware Chain</strong> (click to collapse)</summary>
 
 ```mermaid
 flowchart LR
@@ -210,9 +238,14 @@ flowchart LR
     class MW1,MW2,MW3,MW4,MW5 mw;
 ```
 
+</details>
+
 ---
 
 ### Environment & Execution Flow
+
+<details open>
+<summary><strong>🚀 Environment & Execution Flow</strong> (click to collapse)</summary>
 
 ```mermaid
 flowchart TD
@@ -237,6 +270,8 @@ flowchart TD
     classDef decision fill:#fff3e0,stroke:#e65100;
     class CHECK decision;
 ```
+
+</details>
 
 ---
 
