@@ -2,10 +2,10 @@
 
 # LangChain Learning Portfolio
 
-**Complete hands-on implementation of LangChain Academy Course A (Introduction to LangChain) and Course B (Deep Agents) — 23 executed notebooks demonstrating production-ready agent patterns, MCP integration, multi-agent orchestration, and human-in-the-loop workflows.**
+**Complete hands-on implementation of LangChain Academy Course A (Introduction to LangChain) and Course B (Deep Agents) — 45+ executed labs demonstrating production-ready agent patterns, MCP integration, multi-agent orchestration, human-in-the-loop workflows, specialized deep agents (research, code, data, write), summarization, skills, and real-world capstone projects. All running on free-tier OpenRouter models.**
 
 [![Course A Complete](https://img.shields.io/badge/Course%20A-Complete-brightgreen)]()
-[![Course B In Progress](https://img.shields.io/badge/Course%20B-In%20Progress-yellow)]()
+[![Course B Complete](https://img.shields.io/badge/Course%20B-Complete-brightgreen)]()
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue)]()
 [![LangChain](https://img.shields.io/badge/LangChain-0.3%2B-1C3C3C?logo=langchain)]()
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -275,6 +275,234 @@ flowchart TD
 
 ---
 
+### Course B: Deep Agents — Six Modules
+
+<details open>
+<summary><strong>🧠 Course B: Deep Agents — Six Modules</strong> (click to collapse)</summary>
+
+```mermaid
+flowchart TD
+    subgraph M1[Module 1: Core Deep Agents]
+        SD[1.2 Scratch Agent\ncreate_deep_agent]
+        FT[1.3 Files Tool\nread/write/list/glob]
+        SA[1.4 Subagents\nAgent delegation]
+        PL[1.5 Planning\nTask decomposition]
+        MC[1.6 MCP Integration\nLocal + Remote]
+        MM[1.7 Memory\nInMemorySaver threads]
+        HIT[1.8 HITL\nApprove/Reject/Edit]
+    end
+
+    subgraph M2[Module 2: Specialized Agents]
+        RS[2.2 Research Agent\nWeb search synthesis]
+        CA[2.3 Code Agent\nSandbox execution]
+        DA[2.4 Data Agent\nSQL + CodeInterpreter]
+        WA[2.5 Write Agent\nSkills + File ops]
+        EV[2.6 Eval Agent\nAutomated evaluation]
+        IA[2.7 Interpreter Agent\nQuickJS REPL]
+    end
+
+    subgraph M3[Module 3: Advanced Patterns]
+        SUM[3.1 Summarization\nConversation compression]
+        SKL[3.2 Skills\nReference docs + prompts]
+        MEM[3.3 Memory Agent\nLong-term persistence]
+    end
+
+    subgraph M4[Module 4: Real-World Agents]
+        NL[4.2 Newsletter Agent\nResearch write publish]
+        MN[4.3 Manuscript Agent\nLong-form generation]
+    end
+
+    subgraph M5[Module 5: Production Patterns]
+        AS[5.1 Async Lab\nConcurrent execution]
+        SA2[5.2 Sales Assistant\nCRM integration]
+    end
+
+    subgraph M6[Module 6: Capstone]
+        DV[6.1 DVD Rental\nFull-stack analyst]
+    end
+
+    SD --> FT --> SA --> PL --> MC --> MM --> HIT
+    HIT --> RS --> CA --> DA --> WA --> EV --> IA
+    IA --> SUM --> SKL --> MEM
+    MEM --> NL --> MN
+    MN --> AS --> SA2
+    SA2 --> DV
+
+    classDef capstone fill:#fff3e0,stroke:#e65100,stroke-width:2px;
+    classDef core fill:#e8f5e9,stroke:#2e7d32,stroke-width:1px;
+    class DV capstone;
+    class SD,FT,SA,PL,MC,MM,HIT,RS,CA,DA,WA,EV,IA,SUM,SKL,MEM,NL,MN,AS,SA2 core;
+```
+
+</details>
+
+---
+
+### Deep Agent Architecture: Files + Subagents + Planning
+
+<details open>
+<summary><strong>📁 Deep Agent Architecture: Files + Subagents + Planning</strong> (click to collapse)</summary>
+
+```mermaid
+flowchart TB
+    subgraph Agent[Deep Agent]
+        MODEL[LLM Model\nnvidia/nemotron-3-nano]
+        PLANNER[Planner\nTask decomposition]
+        FS[Filesystem Tools\nread write list glob]
+        SUB[Subagent Tools\nresearch code data write]
+    end
+
+    subgraph Memory[Memory Layer]
+        CHECKPOINT[InMemorySaver\nThread persistence]
+        SUMMARY[SummarizationMiddleware\nToken compression]
+    end
+
+    subgraph HITL[Human-in-the-Loop]
+        INTERRUPT[Interrupt on\npost_tweet send_email]
+        DECISION[Approve Reject Edit]
+        RESUME[Command resume\nContinue execution]
+    end
+
+    subgraph MCP[MCP Integration]
+        LOCAL[Local stdio\nDice server]
+        REMOTE[Remote HTTP\nKiwi.com flights]
+    end
+
+    MODEL --> PLANNER
+    PLANNER --> FS
+    PLANNER --> SUB
+    FS --> CHECKPOINT
+    SUB --> CHECKPOINT
+    CHECKPOINT --> SUMMARY
+    SUMMARY --> MODEL
+    MODEL --> INTERRUPT
+    INTERRUPT --> DECISION
+    DECISION --> RESUME
+    RESUME --> MODEL
+    PLANNER -.-> LOCAL
+    PLANNER -.-> REMOTE
+
+    classDef agent fill:#e3f2fd,stroke:#1565c0,stroke-width:2px;
+    classDef memory fill:#e8f5e9,stroke:#2e7d32,stroke-width:1px;
+    classDef hitl fill:#fff3e0,stroke:#e65100,stroke-width:2px;
+    classDef mcp fill:#f3e5f5,stroke:#7b1fa2,stroke-width:1px;
+    class MODEL,PLANNER,FS,SUB agent;
+    class CHECKPOINT,SUMMARY memory;
+    class INTERRUPT,DECISION,RESUME hitl;
+    class LOCAL,REMOTE mcp;
+```
+
+</details>
+
+---
+
+### Module 2: Specialized Agent Patterns
+
+<details open>
+<summary><strong>🔬 Module 2: Specialized Agent Patterns</strong> (click to collapse)</summary>
+
+```mermaid
+flowchart LR
+    subgraph Research[Research Agent]
+        R1[Web search\nTavily API]
+        R2[Synthesis\nMulti-source]
+        R3[Citation tracking\nSource attribution]
+    end
+
+    subgraph Code[Code Agent]
+        C1[Sandbox exec\nLangSmith boxes]
+        C2[REPL\nQuickJS runtime]
+        C3[Test generation\nPytest unittest]
+    end
+
+    subgraph Data[Data Agent]
+        D1[SQL query\nChinook DB]
+        D2[CodeInterpreter\nPandas analysis]
+        D3[Visualization\nMatplotlib charts]
+    end
+
+    subgraph Write[Write Agent]
+        W1[Skills system\nReference docs]
+        W2[File operations\nread/write/list]
+        W3[Template render\nJinja2 style]
+    end
+
+    subgraph Eval[Eval Agent]
+        E1[Auto evaluation\nLLM-as-judge]
+        E2[Metric tracking\nPass/fail rates]
+    end
+
+    R1 --> R2 --> R3
+    C1 --> C2 --> C3
+    D1 --> D2 --> D3
+    W1 --> W2 --> W3
+    E1 --> E2
+
+    classDef pattern fill:#e3f2fd,stroke:#1565c0,stroke-width:1px;
+    class R1,R2,R3,C1,C2,C3,D1,D2,D3,W1,W2,W3,E1,E2 pattern;
+```
+
+</details>
+
+---
+
+### Module 4-6: Real-World & Capstone
+
+<details open>
+<summary><strong>🌍 Module 4-6: Real-World Agents & Capstone</strong> (click to collapse)</summary>
+
+```mermaid
+flowchart TD
+    subgraph Newsletter[4.2 Newsletter Agent]
+        N1[Research topic\nWeb search]
+        N2[Draft sections\nWrite agent]
+        N3[Review edit\nIterate]
+        N4[Publish\nFile output]
+    end
+
+    subgraph Manuscript[4.3 Manuscript Agent]
+        M1[Outline\nPlanning]
+        M2[Write chapters\nSubagents]
+        M3[Consolidate\nMerge]
+        M4[Final review\nQuality check]
+    end
+
+    subgraph Async[5.1 Async Lab]
+        A1[Concurrent tasks\nasyncio.gather]
+        A2[Rate limiting\nSemaphore]
+        A3[Progress tracking\nCallbacks]
+    end
+
+    subgraph Sales[5.2 Sales Assistant]
+        S1[CRM data\nQuery leads]
+        S2[Enrichment\nWeb search]
+        S3[Outreach draft\nTemplate]
+        S4[Schedule\nCalendar]
+    end
+
+    subgraph Capstone[6.1 DVD Rental Analyst]
+        CAP1[Schema explore\nPostgreSQL]
+        CAP2[Business queries\nRevenue retention]
+        CAP3[Insights gen\nLLM analysis]
+        CAP4[Report output\nMarkdown]
+    end
+
+    N1 --> N2 --> N3 --> N4
+    M1 --> M2 --> M3 --> M4
+    A1 --> A2 --> A3
+    S1 --> S2 --> S3 --> S4
+    CAP1 --> CAP2 --> CAP3 --> CAP4
+
+    classDef module fill:#e3f2fd,stroke:#1565c0,stroke-width:1px;
+    classDef capstone fill:#fff3e0,stroke:#e65100,stroke-width:2px;
+    class N1,N2,N3,N4,M1,M2,M3,M4,A1,A2,A3,S1,S2,S3,S4 module;
+    class CAP1,CAP2,CAP3,CAP4 capstone;
+```
+
+</details>
+
+---
+
 ## Quickstart
 
 ### Prerequisites
@@ -422,6 +650,86 @@ agent.invoke(Command(resume={"decisions": [{"type": "approve"}]}), config=config
 
 ---
 
+### 6. Deep Agent with Files + Subagents (Course B Module 1)
+
+```python
+from deepagents import create_deep_agent
+from models import model
+
+# Built-in: files, subagents (research, code, data, write), planning
+agent = create_deep_agent(
+    model=model,
+    tools=[],  # Uses built-in filesystem + subagent tools
+    instructions="You are a deep research agent. Use subagents for complex tasks."
+)
+
+config = {"configurable": {"thread_id": "research-1"}}
+result = agent.invoke(
+    {"messages": [{"role": "user", "content": "Research quantum computing applications"}]},
+    config
+)
+print(result["messages"][-1].content)
+```
+
+### 7. Specialized Agents (Course B Module 2)
+
+```python
+from deepagents import create_deep_agent
+from deepagents.sub_agents import research_agent, code_agent, data_agent
+from models import model, strong_model
+
+# Subagents with specific capabilities
+research = create_deep_agent(model=model, tools=[web_search], sub_agents=[research_agent])
+code = create_deep_agent(model=strong_model, tools=[], sub_agents=[code_agent])  # Sandbox
+data = create_deep_agent(model=model, tools=[query_chinook], sub_agents=[data_agent])  # SQL + Python
+
+# Eval agent for automated testing
+eval_agent = create_deep_agent(model=model, sub_agents=[eval_agent])
+
+# Coordinator orchestrates subagents
+coordinator = create_deep_agent(
+    model=model,
+    sub_agents=[research, code, data],
+    instructions="Delegate to appropriate subagent based on task type."
+)
+```
+
+### 8. Summarization + Skills + Memory (Course B Module 3)
+
+```python
+from deepagents import create_deep_agent
+from deepagents.middleware import SummarizationMiddleware
+from models import model
+
+# Summarization middleware compresses long conversations
+agent = create_deep_agent(
+    model=model,
+    middleware=[
+        SummarizationMiddleware(
+            token_limit=8000,
+            keep_last=5,
+            model=model
+        )
+    ]
+)
+
+# Skills: reusable reference docs + prompts
+from deepagents.skills import Skill
+coding_skill = Skill(
+    name="python-best-practices",
+    description="Python coding standards",
+    reference="...",
+    prompt="Follow PEP 8..."
+)
+
+agent_with_skill = create_deep_agent(
+    model=model,
+    skills=[coding_skill]
+)
+```
+
+---
+
 ## Project Structure
 
 ```
@@ -459,7 +767,46 @@ langchain-portfolio/
 │       ├── 3.4_dynamic_tools.ipynb
 │       ├── 3.5_email_agent.ipynb
 │       └── resources/           # acmecorp-employee-handbook.pdf
-└── deep-agents/                 # Course B (future)
+└── deep-agents/                 # Course B: Deep Agents (6 modules)
+    ├── m1/                      # Module 1: Core Deep Agents
+    │   ├── m1.2_scratch_agent.py
+    │   ├── m1.4_homework_filled.py
+    │   ├── m1.5_homework_filled.py
+    │   ├── m1.6_homework_filled.py
+    │   ├── m1.7_homework_filled.py
+    │   ├── m1.8_homework_filled.py
+    │   └── chinook.db
+    ├── m2/                      # Module 2: Specialized Agents
+    │   ├── m2.2_agent.py
+    │   ├── m2.2_homework_filled.py
+    │   ├── m2.3_sales_agent.py
+    │   ├── m2.3_sandbox_agent.py
+    │   ├── m2.4_eval_agent.py
+    │   ├── m2.4_interpreter_agent.py
+    │   ├── m2.4_homework_filled.py
+    │   └── chinook.db
+    ├── m3/                      # Module 3: Advanced Patterns
+    │   ├── m3.1_summarization.py
+    │   ├── m3.1_homework_filled.py
+    │   ├── m3.2_scratch_agent_skills.py
+    │   ├── m3.2_homework_filled.py
+    │   ├── m3.3_memory_agent.py
+    │   ├── m3.3_homework_filled.py
+    │   └── skills/
+    ├── m4/                      # Module 4: Real-World Agents
+    │   ├── m4_2_newsletter_agent.py
+    │   ├── m4_3_manuscript_agent.py
+    │   ├── m4.2_run_newsletter.py
+    │   ├── m4.3_run_manuscript.py
+    │   └── homework/
+    ├── m5/                      # Module 5: Production Patterns
+    │   ├── async_lab/
+    │   ├── hello/
+    │   ├── homework/
+    │   ├── homework_filled/
+    │   └── sales_assistant/
+    └── m6/                      # Module 6: Capstone
+        └── dvd_rental_analyst/
 ```
 
 ---
@@ -470,7 +817,13 @@ langchain-portfolio/
 - [x] Module 1: Foundational models, prompting, tools, web search, memory, multimodal, Personal Chef
 - [x] Module 2: MCP (stdio + HTTP), runtime context, state, multi-agent, Wedding Planner
 - [x] Module 3: Message management, HITL, dynamic models/prompts/tools, Email Agent
-- [ ] **Course B: Deep Agents** — Modules 1–6
+- [x] **Course B: Deep Agents Complete** — Modules 1–6
+- [x] Module 1: Files tool, subagents, planning, memory/checkpointers, HITL, MCP
+- [x] Module 2: Research agent, code agent, data agent, write agent, eval, interpreter
+- [x] Module 3: Summarization, skills, memory agent
+- [x] Module 4: Newsletter agent, manuscript agent
+- [x] Module 5: Sales assistant, async lab
+- [x] Module 6: DVD rental analyst
 - [ ] CI/CD: GitHub Actions (lint + notebook execution test)
 - [ ] Evaluation benchmarks (latency, tokens, success rates)
 - [ ] Deploy Email Agent as LangGraph API endpoint
