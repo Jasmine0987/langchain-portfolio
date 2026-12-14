@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="300" viewBox="0 0 1000 300" role="img" aria-labelledby="title desc">
+<title id="title">Course A module dependency flow</title><desc id="desc">The foundations module flows to agents and state, then to advanced patterns.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#475569"/></marker></defs>
+<rect width="1000" height="300" rx="16" fill="#f8fafc"/>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<rect x="30" y="52" width="270" height="200" rx="14" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/><text x="165" y="88" font-size="22" font-weight="bold" fill="#14532d">Module 1: Foundations</text><text x="165" y="128" font-size="17" fill="#1f2937"><tspan x="165">Models and prompting</tspan><tspan x="165" dy="27">Tools and web search</tspan><tspan x="165" dy="27">Memory and multimodal</tspan><tspan x="165" dy="27">Personal Chef</tspan></text>
+<rect x="365" y="52" width="270" height="200" rx="14" fill="#e3f2fd" stroke="#1565c0" stroke-width="3"/><text x="500" y="88" font-size="22" font-weight="bold" fill="#123a63">Module 2: Agents and State</text><text x="500" y="128" font-size="17" fill="#1f2937"><tspan x="500">MCP and runtime context</tspan><tspan x="500" dy="27">State and commands</tspan><tspan x="500" dy="27">Multi-agent workflows</tspan><tspan x="500" dy="27">Wedding Planner</tspan></text>
+<rect x="700" y="52" width="270" height="200" rx="14" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="3"/><text x="835" y="88" font-size="22" font-weight="bold" fill="#581c87">Module 3: Advanced Patterns</text><text x="835" y="128" font-size="17" fill="#1f2937"><tspan x="835">Message management</tspan><tspan x="835" dy="27">Human-in-the-loop</tspan><tspan x="835" dy="27">Dynamic models, prompts, tools</tspan><tspan x="835" dy="27">Email Agent</tspan></text>
+<path d="M305 152 H355" stroke="#475569" stroke-width="4" marker-end="url(#arrow)"/><path d="M640 152 H690" stroke="#475569" stroke-width="4" marker-end="url(#arrow)"/>
+</g></svg>
