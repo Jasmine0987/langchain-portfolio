@@ -10,8 +10,10 @@
 [![LangChain](https://img.shields.io/badge/LangChain-0.3%2B-1C3C3C?logo=langchain)]()
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![OpenRouter](https://img.shields.io/badge/LLM-OpenRouter%20Free%20Tier-orange)]()
+[![GitHub](https://img.shields.io/badge/GitHub-Live-181717?logo=github)](https://github.com/Jasmine0987/langchain-portfolio)
+[![Certificates](https://img.shields.io/badge/Certificates-Live-brightgreen)](https://github.com/Jasmine0987/langchain-portfolio/tree/main/certificates)
 
-[Architecture](#-system-architecture) · [Quickstart](#-quickstart) · [Usage](#-usage-patterns) · [Certificates](#-certifications)
+[Architecture](#-system-architecture) · [Quickstart](#-quickstart) · [Usage](#-usage-patterns) · [Certificates](#-certifications) · [Repository](https://github.com/Jasmine0987/langchain-portfolio)
 
 </div>
 
@@ -832,12 +834,13 @@ langchain-portfolio/
 
 ## Certifications
 
-| Course | Certificate | Verification |
-|--------|-------------|--------------|
-| **Course A: Introduction to LangChain** | [`certificates/course-a-langchain-essentials.pdf`](certificates/course-a-langchain-essentials.pdf) | [LangChain Academy](https://academy.langchain.com/) |
-| **Course B: Deep Agents** | [`certificates/course-b-deep-agents.pdf`](certificates/course-b-deep-agents.pdf) | [LangChain Academy](https://academy.langchain.com/) |
+| Course | Certificate | Verification | Status |
+|--------|-------------|--------------|--------|
+| **Course A: Introduction to LangChain** | [`certificates/course-a-langchain-essentials.pdf`](certificates/course-a-langchain-essentials.pdf) | [LangChain Academy](https://academy.langchain.com/) | ✅ Verified |
+| **Course B: Deep Agents** | [`certificates/course-b-deep-agents.pdf`](certificates/course-b-deep-agents.pdf) | [LangChain Academy](https://academy.langchain.com/) | ✅ Verified |
 
-> **Upload location:** Place PDFs in `/certificates/` at repo root.
+> **Certificates uploaded** to `/certificates/` at repo root and live on GitHub.
+> **Verify**: Click "Verification" links → LangChain Academy → Certificates section.
 
 ---
 
