@@ -834,10 +834,8 @@ langchain-portfolio/
 
 | Course | Certificate | Verification |
 |--------|-------------|--------------|
-| **Course A: Introduction to LangChain** | [`certificates/course-a-langchain-essentials.pdf`](certificates/course-a-langchain-essentials.pdf) | [LangChain Academy](https://academy.langchain.com/) |
-| **Course B: Deep Agents** | [`certificates/course-b-deep-agents.pdf`](certificates/course-b-deep-agents.pdf) | [LangChain Academy](https://academy.langchain.com/) |
-
-> **Upload location:** Place PDFs in `/certificates/` at repo root.
+| **Course A: Introduction to LangChain** | [![Intro to LangChain certificate](certificates/intro-to-langchain.png)](certificates/intro-to-langchain.pdf) | [LangChain Academy](https://academy.langchain.com/) |
+| **Course B: Deep Agents** | [![Deep Agents certificate](certificates/deep-agents.png)](certificates/deep-agents.pdf) | [LangChain Academy](https://academy.langchain.com/) |
 
 ---
 
