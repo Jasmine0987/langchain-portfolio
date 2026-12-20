@@ -838,6 +838,7 @@ langchain-portfolio/
 |--------|-------------|--------------|--------|
 | **Course A: Introduction to LangChain** | [`certificates/course-a-langchain-essentials.pdf`](certificates/course-a-langchain-essentials.pdf) | [LangChain Academy](https://academy.langchain.com/) | ✅ Verified |
 | **Course B: Deep Agents** | [`certificates/course-b-deep-agents.pdf`](certificates/course-b-deep-agents.pdf) | [LangChain Academy](https://academy.langchain.com/) | ✅ Verified |
+| **Course C: Agents Eval** | [`certificates/course-c-agents-evals.pdf`](certificates/course-c-agents-evals.pdf) | [LangChain Academy](https://academy.langchain.com/) | ✅ Verified |
 
 > **Certificates uploaded** to `/certificates/` at repo root and live on GitHub.
 > **Verify**: Click "Verification" links → LangChain Academy → Certificates section.
