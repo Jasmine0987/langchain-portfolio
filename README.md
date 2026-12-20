@@ -836,9 +836,9 @@ langchain-portfolio/
 
 | Course | Certificate | Verification | Status |
 |--------|-------------|--------------|--------|
-| **Course A: Introduction to LangChain** | [`certificates/intro-to-langchain.png`](certificates/intro-to-langchain.png) | [LangChain Academy](https://academy.langchain.com/) | ✅ Verified |
-| **Course B: Deep Agents** | [`certificates/deep-agents.png`](certificates/deep-agents.png) | [LangChain Academy](https://academy.langchain.com/) | ✅ Verified |
-| **Course C: Agents Eval** | [`certificates/agents-evals.png`](certificates/agents-evals.png) | [LangChain Academy](https://academy.langchain.com/) | ✅ Verified |
+| **Course A: Introduction to LangChain** | <img src="certificates/intro-to-langchain.png" alt="Intro to LangChain Certificate" width="180"> | [LangChain Academy](https://langchain.com) | ✅ Verified |
+| **Course B: Deep Agents** | <img src="certificates/deep-agents.png" alt="Deep Agents Certificate" width="180"> | [LangChain Academy](https://langchain.com) | ✅ Verified |
+| **Course C: Agents Eval** | <img src="certificates/agents-evals.png" alt="Agents Eval Certificate" width="180"> | [LangChain Academy](https://langchain.com) | ✅ Verified |
 
 > **Certificates uploaded** to `/certificates/` at repo root and live on GitHub.
 > **Verify**: Click "Verification" links → LangChain Academy → Certificates section.
